@@ -1,10 +1,10 @@
-name: Pixel Girl 0.01 APK
+name: Pixel Girl 0.02 APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'PixelGirl-0.01.zip'
+      - 'PixelGirl-0.02.zip'
       - '.github/workflows/build-pixel-girl.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -q PixelGirl-0.01.zip -d project
+        run: unzip -q PixelGirl-0.02.zip -d project
 
       - name: Build APK
         working-directory: project
@@ -32,6 +32,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PixelGirl-0.01-APK
+          name: PixelGirl-0.02-APK
           path: project/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
